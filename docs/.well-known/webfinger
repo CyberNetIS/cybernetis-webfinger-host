@@ -1,0 +1,9 @@
+{
+  "subject": "acct:security@cybernetis.org",
+  "links": [
+    {
+      "rel": "http://openid.net/specs/connect/1.0/issuer",
+      "href": "https://integrator-8801903.okta.com"
+    }
+  ]
+}

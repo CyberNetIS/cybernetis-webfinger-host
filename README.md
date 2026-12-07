@@ -2,7 +2,11 @@
 
 This service publishes the Okta issuer for accounts at one configured email domain. It returns a JSON Resource Descriptor for any well-formed account at that domain. Okta controls sign-in and application assignment.
 
-## Configure and run
+## Production GitHub Pages endpoint
+
+GitHub Pages publishes the `docs/` directory on `main` at the custom domain `cybernetis.org`. The static discovery document at `docs/.well-known/webfinger` serves the initial Tailscale administrator `security@cybernetis.org`. Pages serves the same document for any query string. The Node service below supports dynamic per-account responses if needed.
+
+## Configure and run the Node service
 
 Set `EMAIL_DOMAIN` to the domain after the @ in the administrator's Tailscale signup email. Set `OKTA_ISSUER` to the exact `issuer` string in your Okta authorization server's public OpenID configuration. Preserve the issuer path and any trailing slash. Both settings are public. The service needs no Okta client secret or API token.
 
